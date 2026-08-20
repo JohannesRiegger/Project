@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "bmgMatchReport": {
+      "type": "http",
+      "url": "https://app-windows-fzhpjs.azurewebsites.net/api/mcp/message"
+    }
+  }
+}

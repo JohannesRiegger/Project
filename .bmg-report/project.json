@@ -1,0 +1,38 @@
+{
+  "context": {
+    "defaultPreview": {}
+  },
+  "customizations": {
+    "agentsVersion": "0.1.18",
+    "claudeAssetsVersion": "0.1.18",
+    "designAssetsVersion": "0.1.18",
+    "instructionsVersion": "0.1.18",
+    "promptsVersion": "0.1.18"
+  },
+  "displayName": "projectsbmg",
+  "environment": {
+    "alias": "app-windows-fzhpjs",
+    "auth": {
+      "clientId": "0ba3d6f2-4cde-4f19-8341-7b39f63b29c0",
+      "scopes": [
+        "api://0ba3d6f2-4cde-4f19-8341-7b39f63b29c0/Report.Read"
+      ],
+      "tenantId": "b9a01640-1ab0-41fa-b38a-b0c8505651e6"
+    },
+    "baseUrl": "https://app-windows-fzhpjs.azurewebsites.net"
+  },
+  "hostRange": "^1.1.0",
+  "mcp": {
+    "autoConfigure": true,
+    "serverName": "bmgMatchReport"
+  },
+  "projectVersion": 1,
+  "protocolRange": "^1.1.0",
+  "reportId": "projectsbmg",
+  "runtimeMode": "sandbox",
+  "sdkRange": "^1.1.0",
+  "template": {
+    "name": "angular-report",
+    "version": "0.1.18"
+  }
+}

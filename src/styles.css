@@ -1,0 +1,360 @@
+@font-face {
+  font-family: 'Signika';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300;
+  src: url('./fonts/signika-latin-300-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Signika';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('./fonts/signika-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Signika';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('./fonts/signika-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Signika';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('./fonts/signika-latin-700-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Bungee';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('./fonts/bungee-latin-400-normal.woff2') format('woff2');
+}
+
+/*
+ * Borussia production design tokens (light theme) -- verbatim from
+ * reporting/assets/copilot/instructions/borussia-design-system.instructions.md,
+ * itself sourced from frontend/src/styles.css / frontend/src/site-theme.scss.
+ * A report project never imports from frontend/; these tokens are the
+ * portable, workspace-local source of truth for report styling. See
+ * docs/style-guide.md for component usage rules.
+ */
+:root {
+  color-scheme: light only;
+
+  /* Primary brand */
+  --bmg-primary-green: #00A859;
+  --bmg-dark-green: #004225;
+  --bmg-forest-green: #002A18;
+
+  /* Secondary brand */
+  --bmg-black: #000000;
+  --bmg-white: #FFFFFF;
+  --bmg-gold: #FFD700;
+
+  /* Neutral palette */
+  --bmg-light-background: #FAFAFA;
+  --bmg-medium-gray: #E5E5E5;
+  --bmg-medium-dark: #CCCCCC;
+  --bmg-text-gray: #666666;
+  --bmg-dark-text: #1A1A1A;
+
+  /* Functional (WCAG 2.1 AA) */
+  --bmg-success: #2E7D32;
+  --bmg-warning: #E65100;
+  --bmg-error: #C62828;
+  --bmg-info: #0056B3;
+
+  /* Fluent integration layer */
+  --fluent-background-primary: var(--bmg-white);
+  --fluent-background-secondary: var(--bmg-light-background);
+  --fluent-background-accent-light: rgba(0, 168, 89, 0.1);
+  --fluent-text-primary: var(--bmg-dark-text);
+  --fluent-text-secondary: var(--bmg-text-gray);
+  --fluent-text-accent: var(--bmg-primary-green);
+  --fluent-border-primary: var(--bmg-medium-gray);
+  --fluent-border-accent: var(--bmg-primary-green);
+  --fluent-danger: var(--bmg-error);
+
+  /* Production application surface/text aliases */
+  --bmg-surface-primary: var(--bmg-white);
+  --bmg-surface-secondary: #F5F7FA;
+  --bmg-surface-tertiary: #EDF2F7;
+  --bmg-text-primary: var(--bmg-dark-text);
+  --bmg-text-secondary: #4A5568;
+  --bmg-text-muted: #718096;
+  --bmg-border-light: #E2E8F0;
+  --bmg-border-medium: #CBD5E0;
+
+  /* Chart palette -- home = BMG green family, guest = neutral grey/black */
+  --chart-home-area: #004225;
+  --chart-home-line: #00A859;
+  --chart-guest-area: #4A4A4A;
+  --chart-guest-line: #1A1A1A;
+  --chart-divider: #FFFFFF;
+  --chart-future-area: rgba(0, 0, 0, 0.05);
+
+  /* Typography */
+  --bmg-font-family: 'Signika', Arial, sans-serif;
+  --bmg-font-family-primary: 'Signika', Arial, sans-serif;
+  --bmg-font-family-heading: 'Bungee', Arial, sans-serif;
+  --bmg-font-family-emoji: 'Noto Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji', sans-serif;
+  --bmg-font-fallback: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", sans-serif;
+  --bmg-font-weight-light: 300;
+  --bmg-font-weight-regular: 400;
+  --bmg-font-weight-medium: 500;
+  --bmg-font-weight-semibold: 600;
+  --bmg-font-weight-bold: 700;
+  --bmg-line-height-tight: 1.2;
+  --bmg-line-height-normal: 1.5;
+  --bmg-line-height-relaxed: 1.6;
+
+  /* Motion / surface */
+  --bmg-transition-fast: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --bmg-transition-normal: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --bmg-transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+  --bmg-border-radius-sm: 0.25rem;
+  --bmg-border-radius: 0.5rem;
+  --bmg-border-radius-lg: 0.75rem;
+  --bmg-shadow-sm: 0 0.0625rem 0.1875rem rgba(0, 0, 0, 0.1);
+  --bmg-shadow-subtle: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.1);
+  --bmg-shadow-medium: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.15);
+  --bmg-shadow-strong: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
+
+  /* Production focus system */
+  --bmg-focus-color: #2196F3;
+  --bmg-focus-width: 3px;
+  --bmg-focus-offset: 2px;
+
+  /* Shared production data-table system */
+  --bmg-table-primary: var(--bmg-primary-green);
+  --bmg-table-dark-green: var(--bmg-dark-green);
+  --bmg-table-surface-primary: #FFFFFF;
+  --bmg-table-surface-secondary: #F5F7FA;
+  --bmg-table-surface-tertiary: #EDF2F7;
+  --bmg-table-surface-hover: rgba(0, 168, 89, 0.08);
+  --bmg-table-header-bg: linear-gradient(135deg, #F5F7FA 0%, #EDF2F7 100%);
+  --bmg-table-text-primary: #333333;
+  --bmg-table-text-secondary: #666666;
+  --bmg-table-text-muted: #999999;
+  --bmg-table-border-light: #E0E6ED;
+  --bmg-table-border-medium: #D0D7DE;
+  --bmg-table-border-radius: 6px;
+  --bmg-table-border-radius-lg: 8px;
+  --bmg-table-row-height: 45px;
+  --bmg-table-font-family: 'Signika', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--bmg-font-family), var(--bmg-font-fallback);
+  font-weight: var(--bmg-font-weight-regular);
+  line-height: var(--bmg-line-height-normal);
+  color: var(--bmg-dark-text);
+  background: var(--bmg-light-background);
+}
+
+/* Shared component patterns (KPI tiles, tables, cards, context bar, buttons)
+   -- see docs/style-guide.md section 3 for the full catalogue this template
+   ships with. Only the subset used by report.component.html is included
+   here; add further patterns as the report grows. */
+.bmg-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.bmg-kpi-tile {
+  background: var(--bmg-white);
+  border-radius: var(--bmg-border-radius);
+  box-shadow: var(--bmg-shadow-sm);
+  padding: 16px;
+  border-inline-start: 4px solid var(--bmg-primary-green);
+}
+
+.bmg-kpi-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--bmg-text-gray);
+  font-weight: var(--bmg-font-weight-semibold);
+}
+
+.bmg-kpi-value {
+  font-size: 2rem;
+  font-weight: var(--bmg-font-weight-bold);
+  color: var(--bmg-dark-text);
+  line-height: var(--bmg-line-height-tight);
+}
+
+.bmg-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bmg-white);
+  border-radius: var(--bmg-border-radius);
+  box-shadow: var(--bmg-shadow-subtle);
+  overflow: hidden;
+  font-family: var(--bmg-font-family), var(--bmg-font-fallback);
+}
+
+.bmg-table th {
+  background: var(--bmg-table-header-bg);
+  color: var(--bmg-table-text-primary);
+  font-weight: var(--bmg-font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 12px;
+  padding: 12px 16px;
+  text-align: start;
+}
+
+.bmg-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--bmg-medium-gray);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.bmg-table tbody tr:nth-child(even) {
+  background-color: rgba(0, 168, 89, 0.02);
+}
+
+.bmg-table tbody tr:hover {
+  background: var(--bmg-table-surface-hover);
+}
+
+:focus-visible {
+  outline: var(--bmg-focus-width) solid var(--bmg-focus-color);
+  outline-offset: var(--bmg-focus-offset);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.bmg-card {
+  background: var(--bmg-white);
+  border-radius: var(--bmg-border-radius);
+  box-shadow: var(--bmg-shadow-subtle);
+  padding: 16px;
+  margin-bottom: 16px;
+  border-inline-start: 4px solid var(--bmg-primary-green);
+}
+
+.bmg-context-bar {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 16px;
+  margin-bottom: 24px;
+  background: var(--bmg-white);
+  border-radius: var(--bmg-border-radius);
+  box-shadow: var(--bmg-shadow-subtle);
+  border-inline-start: 4px solid var(--bmg-primary-green);
+}
+
+.bmg-error-banner {
+  border-inline-start: 4px solid var(--bmg-error);
+  background: var(--bmg-white);
+  color: var(--bmg-error);
+  border-radius: var(--bmg-border-radius);
+  box-shadow: var(--bmg-shadow-subtle);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.bmg-progress-ring {
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--bmg-surface-tertiary);
+  border-top-color: var(--bmg-primary-green);
+  border-radius: 50%;
+  animation: bmg-progress-spin 0.9s linear infinite;
+}
+
+.bmg-report-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.bmg-skeleton-tile {
+  min-height: 96px;
+}
+
+.bmg-skeleton-table {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  min-height: 190px;
+  background: var(--bmg-surface-primary);
+  border-radius: var(--bmg-border-radius);
+  box-shadow: var(--bmg-shadow-subtle);
+}
+
+.bmg-skeleton-line {
+  border-radius: var(--bmg-border-radius-sm);
+  background: var(--bmg-surface-tertiary);
+  animation: bmg-skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+.bmg-skeleton-line--label {
+  width: 58%;
+  height: 12px;
+}
+
+.bmg-skeleton-line--value {
+  width: 38%;
+  height: 32px;
+  margin-top: 14px;
+}
+
+.bmg-skeleton-line--header {
+  width: 100%;
+  height: 32px;
+}
+
+.bmg-skeleton-line--row {
+  width: 100%;
+  height: 30px;
+}
+
+@keyframes bmg-progress-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bmg-skeleton-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.38; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bmg-progress-ring {
+    animation-duration: 1.8s;
+  }
+
+  .bmg-skeleton-line {
+    animation: none;
+  }
+}

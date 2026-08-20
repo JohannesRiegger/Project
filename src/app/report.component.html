@@ -1,0 +1,278 @@
+<main class="report-shell">
+  <!-- Initial load: final-shape skeleton, so nothing shifts when data lands. -->
+  @if (state() === 'initial') {
+    <div class="bmg-report-skeleton" aria-busy="true">
+      <p class="sr-only" role="status">Metrik-Durchschnitte werden geladen.</p>
+      <div class="bmg-kpi-grid">
+        @for (tile of skeletonTiles; track tile) {
+          <div class="bmg-kpi-tile bmg-skeleton-tile">
+            <div class="bmg-skeleton-line bmg-skeleton-line--label"></div>
+            <div class="bmg-skeleton-line bmg-skeleton-line--value"></div>
+          </div>
+        }
+      </div>
+      <div class="bmg-skeleton-table">
+        <div class="bmg-skeleton-line bmg-skeleton-line--header"></div>
+        @for (row of skeletonRows; track row) {
+          <div class="bmg-skeleton-line bmg-skeleton-line--row"></div>
+        }
+      </div>
+    </div>
+  }
+
+  @if (state() === 'error') {
+    <div class="bmg-error-banner" role="alert">
+      <strong>Die Metrik-Durchschnitte konnten nicht geladen werden.</strong>
+      <p class="report-error__message">{{ errorMessage() }}</p>
+      <dl class="report-error__meta">
+        <dt>Fehlercode</dt>
+        <dd><code>{{ errorCode() ?? 'nicht angegeben' }}</code></dd>
+        <dt>Query</dt>
+        <dd><code>session-metric-averages</code></dd>
+        @if (errorDetails()) {
+          <dt>Details</dt>
+          <dd><code>{{ errorDetails() }}</code></dd>
+        }
+      </dl>
+      <button type="button" (click)="refresh()">Erneut versuchen</button>
+    </div>
+  }
+
+  @if (state() !== 'initial' && metrics().length > 0) {
+    <!-- Scope summary: the active population every average below refers to. -->
+    <section class="report-element" aria-labelledby="scope-heading">
+      <h2 id="scope-heading" class="sr-only">Auswertungsumfang</h2>
+      <div class="bmg-kpi-grid">
+        <div class="bmg-kpi-tile">
+          <span class="bmg-kpi-label">Ausgewertete Sessions</span>
+          <div class="bmg-kpi-value">{{ formatCount(totalSessions()) }}</div>
+          <p class="metric-tile__hint">Alle Sessions mit <code>valid_row = 1</code></p>
+        </div>
+        <div class="bmg-kpi-tile">
+          <span class="bmg-kpi-label">Metriken mit Daten</span>
+          <div class="bmg-kpi-value">{{ formatCount(metricsWithData()) }}</div>
+          <p class="metric-tile__hint">von {{ formatCount(metrics().length) }} erfassten Metriken</p>
+        </div>
+        <div class="bmg-kpi-tile metric-tile--muted">
+          <span class="bmg-kpi-label">Metriken ohne Daten</span>
+          <div class="bmg-kpi-value">{{ formatCount(metricsWithoutData()) }}</div>
+          <p class="metric-tile__hint">In keiner Session befüllt</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Overview element: the metric list itself. -->
+    <section class="report-element" aria-labelledby="averages-heading">
+      <header class="report-element__header">
+        <div>
+          <h2 id="averages-heading">Durchschnitt je Metrik über alle Sessions</h2>
+          <p class="report-element__interpretation">
+            Jede Zeile ist <strong>eine Metrik</strong>, nicht eine Session. <strong>⌀ Wert</strong> ist
+            das arithmetische Mittel dieser Metrik über alle Sessions, in denen sie einen Wert hat;
+            <strong>Spannweite</strong> zeigt den kleinsten und größten Einzelwert in derselben Menge.
+            <strong>Datenabdeckung</strong> nennt, in wie vielen der
+            {{ formatCount(totalSessions()) }} Sessions die Metrik überhaupt erfasst wurde – eine niedrige
+            Abdeckung bedeutet nicht „wenig Belastung“, sondern dass das Messsystem diese Metrik nur für
+            einen Teil der Sessions liefert. Die Einheit steht in der Spalte <strong>Einheit</strong>;
+            <code>AU</code> sind gerätespezifische Einheiten ohne physikalische Entsprechung.
+          </p>
+        </div>
+        <div class="report-element__actions screen-only">
+          <div
+            class="bmg-inline-progress"
+            [class.bmg-inline-progress--active]="state() === 'refreshing'"
+          >
+            <div class="bmg-progress-ring" aria-hidden="true"></div>
+            <span class="sr-only" role="status">
+              {{ state() === 'refreshing' ? 'Metrik-Durchschnitte werden aktualisiert.' : '' }}
+            </span>
+          </div>
+          <button type="button" (click)="refresh()">Aktualisieren</button>
+          <button type="button" (touchend)="printReport($event)" (click)="printReport()">
+            A4 drucken
+          </button>
+        </div>
+      </header>
+
+      @if (truncated()) {
+        <p class="report-notice" role="status">
+          Das Ergebnis wurde vom Host gekürzt – die Liste ist unvollständig.
+        </p>
+      }
+
+      <!-- Interactive, grouped view (screen only). -->
+      <div class="screen-only metric-browser">
+        <div class="metric-controls">
+          <div class="metric-groupfilter" role="group" aria-labelledby="groupfilter-label">
+            <span class="bmg-kpi-label metric-groupfilter__label" id="groupfilter-label">Metrikgruppe</span>
+            <button
+              type="button"
+              class="metric-chip"
+              [class.metric-chip--active]="groupFilter() === allGroupsValue"
+              [attr.aria-pressed]="groupFilter() === allGroupsValue"
+              (click)="selectGroup(allGroupsValue)"
+            >
+              Alle Metriken ({{ formatCount(metrics().length) }})
+            </button>
+            @for (group of groups(); track group.name) {
+              <button
+                type="button"
+                class="metric-chip"
+                [class.metric-chip--active]="groupFilter() === group.name"
+                [attr.aria-pressed]="groupFilter() === group.name"
+                (click)="selectGroup(group.name)"
+              >
+                {{ group.name }} ({{ formatCount(group.metrics.length) }})
+              </button>
+            }
+          </div>
+
+          <label class="metric-sort">
+            <span class="bmg-kpi-label">Sortierung</span>
+            <select
+              [value]="sortKey()"
+              (change)="setSort($any($event.target).value)"
+            >
+              <option value="order">Fachliche Reihenfolge</option>
+              <option value="label">Name A–Z</option>
+              <option value="coverage">Datenabdeckung absteigend</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="report-table-scroll" tabindex="0" role="region" aria-labelledby="averages-heading">
+          <table class="bmg-table">
+            <caption class="sr-only">
+              Durchschnitt, Spannweite und Datenabdeckung je Athletik-Metrik über
+              {{ formatCount(totalSessions()) }} Sessions.
+              {{
+                groupFilter() === allGroupsValue
+                  ? 'Alle Gruppen'
+                  : 'Gruppe ' + groupFilter()
+              }}, Zeilen {{ formatCount(rangeStart()) }} bis {{ formatCount(rangeEnd()) }} von
+              {{ formatCount(filteredMetrics().length) }}.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col" [attr.aria-sort]="ariaSort('label')">
+                  <button type="button" class="metric-th-button" (click)="setSort('label')">
+                    Metrik
+                  </button>
+                </th>
+                <th scope="col">Gruppe</th>
+                <th scope="col">Einheit</th>
+                <th scope="col" class="metric-cell--numeric">⌀ Wert</th>
+                <th scope="col" class="metric-cell--numeric">Spannweite (min – max)</th>
+                <th scope="col" [attr.aria-sort]="ariaSort('coverage')">
+                  <button type="button" class="metric-th-button" (click)="setSort('coverage')">
+                    Datenabdeckung
+                  </button>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (metric of visibleMetrics(); track metric.metric) {
+                <tr [class.metric-row--empty]="metric.sessionsWithValue === 0">
+                  <th scope="row" class="metric-cell--name">
+                    {{ metric.label }}
+                    <code class="metric-cell__technical">{{ metric.metric }}</code>
+                  </th>
+                  <td>{{ metric.group }}</td>
+                  <td>{{ metric.unit }}</td>
+                  <td class="metric-cell--numeric metric-cell--value">
+                    @if (metric.average === null) {
+                      <span class="metric-nodata">keine Daten</span>
+                    } @else {
+                      {{ formatValue(metric) }}
+                    }
+                  </td>
+                  <td class="metric-cell--numeric">{{ formatRange(metric) }}</td>
+                  <td class="metric-cell--coverage">
+                    <span class="metric-coverage__text">{{ formatCoverage(metric) }}</span>
+                    <span class="metric-coverage__track" aria-hidden="true">
+                      <span
+                        class="metric-coverage__fill"
+                        [style.inline-size.%]="coveragePercent(metric)"
+                      ></span>
+                    </span>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="6">In dieser Gruppe liegen keine Metriken vor.</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        @if (pageCount() > 1) {
+          <nav class="report-page-nav" aria-label="Seiten der Metrikliste">
+            <button type="button" [disabled]="currentPage() === 0" (click)="goToPage(currentPage() - 1)">
+              Zurück
+            </button>
+            <span role="status">
+              Zeilen {{ formatCount(rangeStart()) }}–{{ formatCount(rangeEnd()) }} von
+              {{ formatCount(filteredMetrics().length) }} (Seite {{ currentPage() + 1 }} von
+              {{ pageCount() }})
+            </span>
+            <button
+              type="button"
+              [disabled]="currentPage() === pageCount() - 1"
+              (click)="goToPage(currentPage() + 1)"
+            >
+              Weiter
+            </button>
+          </nav>
+        }
+      </div>
+
+      <!-- Print view: every group, unfiltered and unpaginated, one table each. -->
+      <div class="print-only">
+        @for (group of groups(); track group.name) {
+          <section class="report-print-avoid-break metric-print-group">
+            <h3>{{ group.name }}</h3>
+            <table class="bmg-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metrik</th>
+                  <th scope="col">Einheit</th>
+                  <th scope="col">⌀ Wert</th>
+                  <th scope="col">min – max</th>
+                  <th scope="col">Sessions mit Wert</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (metric of group.metrics; track metric.metric) {
+                  <tr>
+                    <th scope="row">{{ metric.label }}</th>
+                    <td>{{ metric.unit }}</td>
+                    <td>
+                      {{ metric.average === null ? 'keine Daten' : formatValue(metric) }}
+                    </td>
+                    <td>{{ formatRange(metric) }}</td>
+                    <td>
+                      {{ formatCount(metric.sessionsWithValue) }} /
+                      {{ formatCount(metric.totalSessions) }}
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </section>
+        }
+      </div>
+    </section>
+  }
+
+  @if (state() === 'idle' && metrics().length === 0) {
+    <section class="report-element" aria-labelledby="empty-heading">
+      <h2 id="empty-heading">Keine Sessions im Auswertungsumfang</h2>
+      <p class="report-element__interpretation">
+        Die Query <code>session-metric-averages</code> hat keine Zeilen zurückgegeben. Entweder enthält
+        <code>athletics.player_session_load</code> keine Session mit <code>valid_row = 1</code>, oder die
+        aktive Datenquelle liefert für diesen Kontext keine Daten.
+      </p>
+    </section>
+  }
+</main>

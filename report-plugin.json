@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "context",
+    "theme",
+    "sql"
+  ],
+  "compatibility": {
+    "hostRange": "^1.1.0",
+    "sdkRange": "^1.1.0"
+  },
+  "context": {
+    "accepted": [
+      "player",
+      "season",
+      "team",
+      "competition"
+    ],
+    "required": []
+  },
+  "description": "Durchschnitt jeder Athletik-Metrik über alle erfassten Sessions, mit Datenabdeckung und Spannweite je Metrik.",
+  "displayName": "Athletik-Metriken im Session-Durchschnitt",
+  "id": "projectsbmg",
+  "manifestVersion": 1,
+  "queries": [
+    {
+      "dataSourceId": "d2531356-f67d-4af6-a9bc-4e8eb61e9fb3",
+      "id": "athelete-sessions",
+      "language": "sql",
+      "parameters": {},
+      "path": "queries/athelete-sessions.sql",
+      "resultSchema": "queries/athelete-sessions.schema.json"
+    },
+    {
+      "dataSourceId": "d2531356-f67d-4af6-a9bc-4e8eb61e9fb3",
+      "id": "session-metric-averages",
+      "language": "sql",
+      "parameters": {},
+      "path": "queries/session-metric-averages.sql",
+      "resultSchema": "queries/session-metric-averages.schema.json"
+    }
+  ],
+  "runtime": {
+    "entryPoint": "index.html",
+    "mode": "sandbox"
+  },
+  "version": "0.1.0"
+}

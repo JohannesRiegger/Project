@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "columns": {
+      "items": {
+        "type": "string"
+      },
+      "prefixItems": [
+        {
+          "const": "metric_order"
+        },
+        {
+          "const": "metric_group"
+        },
+        {
+          "const": "metric"
+        },
+        {
+          "const": "label"
+        },
+        {
+          "const": "unit"
+        },
+        {
+          "const": "total_sessions"
+        },
+        {
+          "const": "sessions_with_value"
+        },
+        {
+          "const": "avg_value"
+        },
+        {
+          "const": "min_value"
+        },
+        {
+          "const": "max_value"
+        }
+      ],
+      "type": "array"
+    },
+    "rows": {
+      "items": {
+        "prefixItems": [
+          {
+            "title": "metric_order",
+            "type": "integer",
+            "x-bmgProfile": {
+              "numericLike": true,
+              "rows": 55
+            }
+          },
+          {
+            "description": "observed values: \"Beschleunigung\", \"Dauer\", \"Distanz\", \"Geschwindigkeitszonen\", \"IMA\", \"Interne Last\", \"Metabolische Leistung\", \"Player Load\", \"Tempo\", \"Torhüter\"",
+            "title": "metric_group",
+            "type": "string",
+            "x-bmgProfile": {
+              "domain": [
+                "Beschleunigung",
+                "Dauer",
+                "Distanz",
+                "Geschwindigkeitszonen",
+                "IMA",
+                "Interne Last",
+                "Metabolische Leistung",
+                "Player Load",
+                "Tempo",
+                "Torhüter"
+              ],
+              "rows": 55
+            }
+          },
+          {
+            "title": "metric",
+            "type": "string"
+          },
+          {
+            "title": "label",
+            "type": "string"
+          },
+          {
+            "description": "observed values: \"%\", \"AU\", \"AU/m\", \"AU/min\", \"Anzahl\", \"bpm\", \"m\", \"m/s\", \"m/s²\", \"min\", \"s\"",
+            "title": "unit",
+            "type": "string",
+            "x-bmgProfile": {
+              "domain": [
+                "%",
+                "AU",
+                "AU/m",
+                "AU/min",
+                "Anzahl",
+                "bpm",
+                "m",
+                "m/s",
+                "m/s²",
+                "min",
+                "s"
+              ],
+              "rows": 55
+            }
+          },
+          {
+            "description": "the same value in every captured row",
+            "title": "total_sessions",
+            "type": "integer",
+            "x-bmgProfile": {
+              "constant": true,
+              "numericLike": true,
+              "rows": 55
+            }
+          },
+          {
+            "title": "sessions_with_value",
+            "type": "integer",
+            "x-bmgProfile": {
+              "numericLike": true,
+              "rows": 55
+            }
+          },
+          {
+            "title": "avg_value",
+            "type": "number",
+            "x-bmgProfile": {
+              "numericLike": true,
+              "rows": 55
+            }
+          },
+          {
+            "title": "min_value",
+            "type": [
+              "number",
+              "integer"
+            ],
+            "x-bmgProfile": {
+              "numericLike": true,
+              "rows": 55
+            }
+          },
+          {
+            "title": "max_value",
+            "type": [
+              "number",
+              "integer"
+            ],
+            "x-bmgProfile": {
+              "numericLike": true,
+              "rows": 55
+            }
+          }
+        ],
+        "type": "array"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "columns",
+    "rows"
+  ],
+  "title": "session-metric-averages result",
+  "type": "object"
+}

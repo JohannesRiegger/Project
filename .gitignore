@@ -1,0 +1,23 @@
+# Build artifacts
+/dist
+/dist-package
+/out-tsc
+/.angular
+
+# Dependencies
+/node_modules
+npm-debug.log*
+
+# Local authoring state (see .bmg-report/project.json for the tracked config;
+# fixtures/ is developer-local captured data, never committed by convention
+# except fixtures deliberately captured for the report's declared queries)
+/.bmg-report/*.local.json
+*.bmg-capture-*
+
+# Editor/OS
+.DS_Store
+Thumbs.db
+*.log
+
+# Packaged output
+*.bmgreport

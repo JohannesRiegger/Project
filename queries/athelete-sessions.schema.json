@@ -1,0 +1,1300 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "columns": {
+      "items": {
+        "type": "string"
+      },
+      "prefixItems": [
+        {
+          "const": "catapult_activity_id"
+        },
+        {
+          "const": "firstbeat_session_id"
+        },
+        {
+          "const": "activity_name"
+        },
+        {
+          "const": "date"
+        },
+        {
+          "const": "start_time"
+        },
+        {
+          "const": "end_time"
+        },
+        {
+          "const": "season"
+        },
+        {
+          "const": "activity_type"
+        },
+        {
+          "const": "daycode"
+        },
+        {
+          "const": "weekblock_start_date"
+        },
+        {
+          "const": "weekblock_identifier"
+        },
+        {
+          "const": "modified_daycode_deprecated"
+        },
+        {
+          "const": "daycode_from_name"
+        },
+        {
+          "const": "activity_type_deprecated"
+        },
+        {
+          "const": "modified_activity_type_deprecated"
+        },
+        {
+          "const": "training_count_deprecated"
+        },
+        {
+          "const": "days_since_match_deprecated"
+        },
+        {
+          "const": "days_to_match_deprecated"
+        },
+        {
+          "const": "season_phase_deprecated"
+        },
+        {
+          "const": "catapult_athlete_id"
+        },
+        {
+          "const": "firstbeat_athlete_id"
+        },
+        {
+          "const": "sap_id"
+        },
+        {
+          "const": "athlete"
+        },
+        {
+          "const": "source_system"
+        },
+        {
+          "const": "position"
+        },
+        {
+          "const": "player_group"
+        },
+        {
+          "const": "participation_tag"
+        },
+        {
+          "const": "total_duration"
+        },
+        {
+          "const": "field_time"
+        },
+        {
+          "const": "bench_time"
+        },
+        {
+          "const": "total_distance"
+        },
+        {
+          "const": "velocity_band5_total_distance"
+        },
+        {
+          "const": "velocity_band6_total_distance"
+        },
+        {
+          "const": "velocity_band7_total_distance"
+        },
+        {
+          "const": "velocity_band8_total_distance"
+        },
+        {
+          "const": "velocity2_band5_total_distance"
+        },
+        {
+          "const": "velocity2_band6_total_distance"
+        },
+        {
+          "const": "velocity2_band7_total_distance"
+        },
+        {
+          "const": "velocity2_band8_total_distance"
+        },
+        {
+          "const": "velocity_band5_distance_percentage"
+        },
+        {
+          "const": "velocity_band6_distance_percentage"
+        },
+        {
+          "const": "velocity_band7_distance_percentage"
+        },
+        {
+          "const": "velocity_band8_distance_percentage"
+        },
+        {
+          "const": "velocity2_band5_distance_percentage"
+        },
+        {
+          "const": "velocity2_band6_distance_percentage"
+        },
+        {
+          "const": "velocity2_band7_distance_percentage"
+        },
+        {
+          "const": "velocity2_band8_distance_percentage"
+        },
+        {
+          "const": "max_effort_deceleration"
+        },
+        {
+          "const": "gen2_acceleration_band1_total_effort_count"
+        },
+        {
+          "const": "gen2_acceleration_band2_total_effort_count"
+        },
+        {
+          "const": "gen2_acceleration_band3_total_effort_count"
+        },
+        {
+          "const": "max_effort_acceleration"
+        },
+        {
+          "const": "gen2_acceleration_band6_total_effort_count"
+        },
+        {
+          "const": "gen2_acceleration_band7_total_effort_count"
+        },
+        {
+          "const": "gen2_acceleration_band8_total_effort_count"
+        },
+        {
+          "const": "total_dive_load"
+        },
+        {
+          "const": "total_dives_left"
+        },
+        {
+          "const": "total_dives_right"
+        },
+        {
+          "const": "total_player_load"
+        },
+        {
+          "const": "player_load_per_metre"
+        },
+        {
+          "const": "player_load_per_minute"
+        },
+        {
+          "const": "average_player_load"
+        },
+        {
+          "const": "fmp_running_high_duration"
+        },
+        {
+          "const": "fmp_dynamic_med_duration"
+        },
+        {
+          "const": "fmp_dynamic_high_duration"
+        },
+        {
+          "const": "fmp_dynamic_total_duration"
+        },
+        {
+          "const": "ima_band3_accel_count"
+        },
+        {
+          "const": "ima_band3_right_count"
+        },
+        {
+          "const": "ima_band3_left_count"
+        },
+        {
+          "const": "ima_band3_decel_count"
+        },
+        {
+          "const": "max_vel"
+        },
+        {
+          "const": "percentage_max_velocity"
+        },
+        {
+          "const": "hsr_distance"
+        },
+        {
+          "const": "sprint_distance"
+        },
+        {
+          "const": "total_accelerations"
+        },
+        {
+          "const": "total_decelerations"
+        },
+        {
+          "const": "explosive_efforts"
+        },
+        {
+          "const": "mechanical_load"
+        },
+        {
+          "const": "session_duration"
+        },
+        {
+          "const": "trimp"
+        },
+        {
+          "const": "high_intensity_training_minutes"
+        },
+        {
+          "const": "average_heart_rate"
+        },
+        {
+          "const": "valid_row"
+        }
+      ],
+      "type": "array"
+    },
+    "rows": {
+      "items": {
+        "prefixItems": [
+          {
+            "description": "empty (null) in every captured row",
+            "title": "catapult_activity_id",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "title": "firstbeat_session_id",
+            "type": "integer",
+            "x-bmgProfile": {
+              "numericLike": true,
+              "rows": 2000
+            }
+          },
+          {
+            "title": "activity_name",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "nulls": 946,
+              "rows": 2000
+            }
+          },
+          {
+            "title": "date",
+            "type": "string"
+          },
+          {
+            "title": "start_time",
+            "type": "string"
+          },
+          {
+            "title": "end_time",
+            "type": "string"
+          },
+          {
+            "description": "observed values: \"2022/2023\", \"2023/2024\", \"2024/2025\", \"2025/2026\", \"2026/2027\"",
+            "title": "season",
+            "type": "string",
+            "x-bmgProfile": {
+              "domain": [
+                "2022/2023",
+                "2023/2024",
+                "2024/2025",
+                "2025/2026",
+                "2026/2027"
+              ],
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "activity_type",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "daycode",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "weekblock_start_date",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "weekblock_identifier",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "modified_daycode_deprecated",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "daycode_from_name",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "activity_type_deprecated",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "modified_activity_type_deprecated",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "training_count_deprecated",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "days_since_match_deprecated",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "days_to_match_deprecated",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "season_phase_deprecated",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "title": "catapult_athlete_id",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "nulls": 32,
+              "rows": 2000
+            }
+          },
+          {
+            "title": "firstbeat_athlete_id",
+            "type": "string",
+            "x-bmgProfile": {
+              "numericLike": true,
+              "rows": 2000
+            }
+          },
+          {
+            "title": "sap_id",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "nulls": 46,
+              "rows": 2000
+            }
+          },
+          {
+            "title": "athlete",
+            "type": "string"
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "source_system",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "position",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "player_group",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "participation_tag",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "total_duration",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "field_time",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "bench_time",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "total_distance",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "velocity_band5_total_distance",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "velocity_band6_total_distance",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "velocity_band7_total_distance",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "velocity_band8_total_distance",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "velocity2_band5_total_distance",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "velocity2_band6_total_distance",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "velocity2_band7_total_distance",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "velocity2_band8_total_distance",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "velocity_band5_distance_percentage",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "velocity_band6_distance_percentage",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "velocity_band7_distance_percentage",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "velocity_band8_distance_percentage",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "velocity2_band5_distance_percentage",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "velocity2_band6_distance_percentage",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "velocity2_band7_distance_percentage",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "velocity2_band8_distance_percentage",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "max_effort_deceleration",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "gen2_acceleration_band1_total_effort_count",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "gen2_acceleration_band2_total_effort_count",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "gen2_acceleration_band3_total_effort_count",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "max_effort_acceleration",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "gen2_acceleration_band6_total_effort_count",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "gen2_acceleration_band7_total_effort_count",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "gen2_acceleration_band8_total_effort_count",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "total_dive_load",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "total_dives_left",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "total_dives_right",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "total_player_load",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "player_load_per_metre",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "player_load_per_minute",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "average_player_load",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "fmp_running_high_duration",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "fmp_dynamic_med_duration",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "fmp_dynamic_high_duration",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "fmp_dynamic_total_duration",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "ima_band3_accel_count",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "ima_band3_right_count",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "ima_band3_left_count",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "ima_band3_decel_count",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "max_vel",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "percentage_max_velocity",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "hsr_distance",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "sprint_distance",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "total_accelerations",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "total_decelerations",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "explosive_efforts",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "empty (null) in every captured row",
+            "title": "mechanical_load",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "allNull": true,
+              "nulls": 2000,
+              "rows": 2000
+            }
+          },
+          {
+            "title": "session_duration",
+            "type": [
+              "number",
+              "integer"
+            ],
+            "x-bmgProfile": {
+              "numericLike": true,
+              "rows": 2000
+            }
+          },
+          {
+            "title": "trimp",
+            "type": [
+              "number",
+              "integer"
+            ],
+            "x-bmgProfile": {
+              "numericLike": true,
+              "rows": 2000
+            }
+          },
+          {
+            "title": "high_intensity_training_minutes",
+            "type": [
+              "integer",
+              "number",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "nulls": 32,
+              "numericLike": true,
+              "rows": 2000
+            }
+          },
+          {
+            "title": "average_heart_rate",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-bmgProfile": {
+              "nulls": 32,
+              "numericLike": true,
+              "rows": 2000
+            }
+          },
+          {
+            "description": "the same value in every captured row; observed values: \"true\"",
+            "title": "valid_row",
+            "type": "boolean",
+            "x-bmgProfile": {
+              "constant": true,
+              "domain": [
+                "true"
+              ],
+              "rows": 2000
+            }
+          }
+        ],
+        "type": "array"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "columns",
+    "rows"
+  ],
+  "title": "athelete-sessions result",
+  "type": "object"
+}

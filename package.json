@@ -1,0 +1,40 @@
+{
+  "name": "projectsbmg-report",
+  "version": "0.1.0",
+  "private": true,
+  "description": "BMG report plug-in \"projectsbmg\" scaffolded from reporting/templates/angular-report. See docs/report-plugin-framework-plan.md and .github/copilot-instructions.md.",
+  "scripts": {
+    "dev": "ng serve",
+    "build": "ng build",
+    "test": "npm run test:app && npm run test:fixtures",
+    "test:app": "ng test",
+    "test:fixtures": "vitest run --config vitest.fixtures.config.ts",
+    "watch": "ng build --watch --configuration development"
+  },
+  "dependencies": {
+    "@angular/common": "20.3.27",
+    "@angular/compiler": "20.3.27",
+    "@angular/core": "20.3.27",
+    "@angular/platform-browser": "20.3.27",
+    "@bmg/report-sdk": "file:.bmg-report/vendor/report-sdk",
+    "rxjs": "7.8.2",
+    "tslib": "2.8.1",
+    "zone.js": "0.15.1"
+  },
+  "devDependencies": {
+    "@angular/build": "20.3.30",
+    "@angular/cli": "20.3.30",
+    "@angular/compiler-cli": "20.3.27",
+    "@types/node": "22.19.15",
+    "jsdom": "26.1.0",
+    "typescript": "5.9.3",
+    "vitest": "3.2.6"
+  },
+  "allowScripts": {
+    "esbuild@0.28.1": true,
+    "esbuild@0.27.7": true,
+    "lmdb@3.4.2": true,
+    "msgpackr-extract@3.0.4": true,
+    "@parcel/watcher@2.6.0": true
+  }
+}

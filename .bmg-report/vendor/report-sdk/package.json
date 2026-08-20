@@ -1,0 +1,36 @@
+{
+  "name": "@bmg/report-sdk",
+  "version": "0.1.0",
+  "description": "Framework-neutral TypeScript SDK and versioned MessageChannel wire protocol for BMG report plug-ins (sandboxed iframe or trusted Web Component). No Angular, RxJS, or MSAL coupling.",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "main": "./dist/public-api.js",
+  "types": "./dist/public-api.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/public-api.d.ts",
+      "default": "./dist/public-api.js"
+    },
+    "./testing": {
+      "types": "./dist/src/testing/index.d.ts",
+      "default": "./dist/src/testing/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "typescript": "~5.8.0",
+    "vitest": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

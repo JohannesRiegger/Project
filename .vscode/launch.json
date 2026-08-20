@@ -1,0 +1,53 @@
+{
+  // Run and debug this report with F5.
+  //
+  // The URL cannot be hard-coded: the preview harness picks its port at
+  // startup and its query-gateway token is minted per session. Each
+  // configuration therefore resolves its URL through the BMG Reports
+  // extension, which starts the dev servers (installing this project's
+  // dependencies first, on a fresh clone) and hands back the live URL.
+  //
+  // Breakpoints in src/app/report.component.ts bind through the Angular dev
+  // server's source maps, which resolve against "webRoot".
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Report: Run and Debug (mock data)",
+      "type": "msedge",
+      "request": "launch",
+      "url": "${input:bmgPreviewUrlMock}",
+      "webRoot": "${workspaceFolder}",
+      "sourceMaps": true
+    },
+    {
+      "name": "Report: Run and Debug (real data)",
+      "type": "msedge",
+      "request": "launch",
+      "url": "${input:bmgPreviewUrlReal}",
+      "webRoot": "${workspaceFolder}",
+      "sourceMaps": true
+    },
+    {
+      "name": "Report: Run and Debug in Chrome (mock data)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "${input:bmgPreviewUrlMock}",
+      "webRoot": "${workspaceFolder}",
+      "sourceMaps": true
+    }
+  ],
+  "inputs": [
+    {
+      "id": "bmgPreviewUrlMock",
+      "type": "command",
+      "command": "bmgReports.resolvePreviewUrl",
+      "args": { "mode": "mock" }
+    },
+    {
+      "id": "bmgPreviewUrlReal",
+      "type": "command",
+      "command": "bmgReports.resolvePreviewUrl",
+      "args": { "mode": "real" }
+    }
+  ]
+}

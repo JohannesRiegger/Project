@@ -1,0 +1,349 @@
+.report-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.bmg-inline-progress {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  visibility: hidden;
+}
+
+.bmg-inline-progress--active {
+  visibility: visible;
+}
+
+.report-element {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.report-element__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.report-element__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.report-element__interpretation {
+  max-width: 80ch;
+  color: var(--bmg-text-secondary);
+}
+
+.report-notice {
+  margin: 0;
+  padding: 8px 12px;
+  border-inline-start: 4px solid var(--bmg-warning);
+  background: var(--bmg-surface-secondary);
+  border-radius: var(--bmg-border-radius-sm);
+  color: var(--bmg-text-primary);
+}
+
+.report-error__message {
+  margin: 4px 0 12px;
+  color: var(--bmg-text-primary);
+}
+
+.report-error__meta {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 12px;
+  margin: 0 0 12px;
+  font-size: 13px;
+}
+
+.report-error__meta dt {
+  color: var(--bmg-text-muted);
+}
+
+.report-error__meta dd {
+  margin: 0;
+  color: var(--bmg-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.report-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.report-table-scroll:focus-visible {
+  outline: var(--bmg-focus-width) solid var(--bmg-focus-color);
+  outline-offset: var(--bmg-focus-offset);
+}
+
+/* --- Scope tiles -------------------------------------------------------- */
+
+.metric-tile__hint {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--bmg-text-muted);
+}
+
+.metric-tile--muted {
+  border-inline-start-color: var(--bmg-medium-dark);
+}
+
+/* --- Controls ----------------------------------------------------------- */
+
+.metric-browser {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.metric-controls {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.metric-groupfilter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  min-inline-size: 0;
+}
+
+.metric-groupfilter__label {
+  flex-basis: 100%;
+}
+
+.metric-chip {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: var(--bmg-font-weight-semibold);
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--bmg-border-medium);
+  background: var(--bmg-white);
+  color: var(--bmg-text-primary);
+  cursor: pointer;
+  transition: background var(--bmg-transition-fast), border-color var(--bmg-transition-fast);
+}
+
+.metric-chip:hover {
+  background: var(--bmg-table-surface-hover);
+}
+
+/* Active state carries a border/weight change as well as colour, so it does
+   not rely on hue alone. */
+.metric-chip--active {
+  background: var(--bmg-dark-green);
+  border-color: var(--bmg-dark-green);
+  color: var(--bmg-white);
+  font-weight: var(--bmg-font-weight-bold);
+}
+
+.metric-sort {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.metric-sort select {
+  font-family: inherit;
+  font-size: 14px;
+  padding: 6px 8px;
+  border-radius: var(--bmg-border-radius-sm);
+  border: 1px solid var(--bmg-border-medium);
+  background: var(--bmg-white);
+  color: var(--bmg-text-primary);
+}
+
+.metric-th-button {
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* --- Table cells -------------------------------------------------------- */
+
+.bmg-table th[scope='row'] {
+  background: transparent;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 14px;
+  text-align: start;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--bmg-medium-gray);
+}
+
+.metric-cell--name {
+  display: table-cell;
+  min-inline-size: 15rem;
+}
+
+.metric-cell__technical {
+  display: block;
+  font-size: 11px;
+  color: var(--bmg-text-muted);
+}
+
+.metric-cell--numeric {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.metric-cell--value {
+  font-weight: var(--bmg-font-weight-semibold);
+}
+
+.metric-cell--coverage {
+  min-inline-size: 14rem;
+}
+
+.metric-coverage__text {
+  display: block;
+  font-size: 12px;
+  color: var(--bmg-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-coverage__track {
+  display: block;
+  block-size: 6px;
+  margin-top: 4px;
+  border-radius: 999px;
+  background: var(--bmg-surface-tertiary);
+  overflow: hidden;
+}
+
+.metric-coverage__fill {
+  display: block;
+  block-size: 100%;
+  background: var(--bmg-primary-green);
+}
+
+/* Empty metrics stay legible: the meaning is carried by the "keine Daten"
+   text, the italic style and the 0-width bar, never by colour alone. */
+.metric-row--empty .metric-cell--name,
+.metric-row--empty td {
+  color: var(--bmg-text-muted);
+}
+
+.metric-nodata {
+  font-style: italic;
+}
+
+/* --- Pagination --------------------------------------------------------- */
+
+.report-page-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.report-page-nav span {
+  font-size: 13px;
+  color: var(--bmg-text-secondary);
+}
+
+/* --- Screen / print split ----------------------------------------------- */
+
+.print-only {
+  display: none;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+@media print {
+  .screen-only,
+  .report-page-nav,
+  .metric-controls,
+  button,
+  select,
+  input {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block;
+  }
+
+  .report-shell,
+  .report-view,
+  .bmg-card {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .report-table-scroll {
+    overflow: visible;
+  }
+
+  .bmg-table {
+    width: 100%;
+    font-size: 8pt;
+    box-shadow: none;
+  }
+
+  .bmg-table th,
+  .bmg-table td {
+    padding: 3pt 4pt;
+  }
+
+  .bmg-kpi-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .bmg-kpi-tile {
+    box-shadow: none;
+    border: 1px solid var(--bmg-border-medium);
+  }
+
+  .metric-print-group {
+    margin-bottom: 6mm;
+  }
+
+  .metric-print-group h3 {
+    font-size: 11pt;
+    margin: 0 0 2mm;
+  }
+
+  .metric-print-group thead {
+    display: table-header-group;
+  }
+
+  .report-print-page {
+    break-after: page;
+  }
+
+  .report-print-avoid-break {
+    break-inside: avoid;
+  }
+}
